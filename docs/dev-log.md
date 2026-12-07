@@ -38,7 +38,7 @@ Started Flask tutorial. Refreshed my knowledge about Python decorators. Learned 
 
 `g.db.row_factory` needs further exploration.
 
-Wroked for 1.5 hours.
+Worked for 1.5 hours.
 
 ## 2026-12-06
 
