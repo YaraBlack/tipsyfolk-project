@@ -30,9 +30,6 @@ Worked for ~6.5 hours.
 
 ## 2026-12-05
 
-18.30 PM began working.
-20.03 finish.
-
 Started Flask tutorial. Refreshed my knowledge about Python decorators. Learned about routing, blueprints and views. Connected to a SQLite database.
 
 `g` from Flask documentation:
@@ -41,10 +38,27 @@ Started Flask tutorial. Refreshed my knowledge about Python decorators. Learned 
 
 `g.db.row_factory` needs further exploration.
 
-## 2026-12-06
+Woked for 1.5 hours.
 
-19:00 began working.
+## 2026-12-06
 
 Checked again info about `g`, `g.db.pop()` `db.close()` (closing a database conenction). 30 mins.
 
- Weekly check-in.
+Weekly check-in.
+
+Skimmed Templates, Blog Blueprint.
+
+Worked for 1.5 hours.
+
+## 2026-12-07
+
+Went throught Test Coverage section. Used `pytest` fixtures and `coverage` tool to test the tutorial project. WIP on more detailed answer for `g`. Questions to answer:
+
+- What is `g`, and when is it created and destroyed? (Created during an HTTP request or manually using `with app.app_context()`. Destroyed when the application context is popped.)
+- What exactly goes wrong with one shared connection?
+- Which function closes the connection, and when does it run? (teardown_appcontext(close_db))
+
+Use of `g` for keeping the database connection:
+It is better to keep the database connection on `g` instead of in a module-level variable in Flask to ensure that each request gets its own database connection instead of sharing one global connection across the entire application (Application context & Request isolation).
+
+Worked for 2.5 hours.
