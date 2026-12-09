@@ -62,3 +62,11 @@ Use of `g` for keeping the database connection:
 It is better to keep the database connection on `g` instead of in a module-level variable in Flask to ensure that each request gets its own database connection instead of sharing one global connection across the entire application (Application context & Request isolation).
 
 Worked for 2.5 hours.
+
+## 2026-12-09
+
+Done with Flask basics. Writing an app factory and tests with fixtures with `pytest` from memory was harder than I thought.
+Still have to better understand **generators** and get deeper into `pytest`. Overall, the test showed that I remember how to write app modules and blueprints correctly.
+Started reading about Python context managers, namely `with`, `__enter__` and `__exit__`.
+
+Worked for 1.5 hours.
