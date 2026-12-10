@@ -70,3 +70,55 @@ Still have to better understand **generators** and get deeper into `pytest`. Ove
 Started reading about Python context managers, namely `with`, `__enter__` and `__exit__`.
 
 Worked for 1.5 hours.
+
+## 2026-12-10
+
+Refreshed my knowledge about the main HTTP request methods (GET, POST, PUT, PATCH, DELETE), response status codes (200, 201, 204, 400, 401, 403, 404, 409, 422, 500) and Web API design best practicies by Azure Architecture Center (URI naming: nouns, collections and items). I'm not so sure about implementing HATEOAS as the API for my project is preferred to be used internally.
+
+A small cheat sheet for myself:
+
+### PUT and PATCH methods
+
+**PUT** - replaces an entire resource.
+**PATCH** - applies partial updates to specific fields.
+
+### Status codes
+
+1. Informational responses (100-199)
+2. Successful responses (200-299)
+3. Redirection messages (300-399)
+4. Client error responses (400-499)
+5. Server error responses (500-599)
+
+| HTTP status code | Reason |
+| :----------------: | ------ |
+| 200 (OK) | **GET**: The method has successfully returned the resource.; **HEAD**: Representation headers are included in the response without any message body.; **PUT** or **POST**: The resource describing the result of the action is transmitted in the message body.; **TRACE**: The message body contains the request as received by the server. |
+| 201 (Created) | The request succeeded, and a new resource was created as a result. |
+| 204 (No Content) | There is no content to send for this request, but the headers are useful. The user may update its cached headers for this resource with the new ones. |
+| 400 (Bad Request) | The server cannot or will not process the request due to something that is perceived to be a client error. |
+| 401 (Unathorized) | The client must authenticate itself to get the requested response. |
+| 403 (Forbidden) | The client does not have access rights to the content. Unlike `401` the client's identity is known to the server. |
+| 404 (Not Found) | The requested resource can't be found. |
+| 405 (Method Not Allowed) | The request method is known by the server but is not supported by the target resource. |
+| 409 (Conflict) | This response is sent when a request conflicts with the current state of the server. |
+| 415 (Unsupported Media Type) | The media format of he requested data is not supported by the server, so the server is rejecting the request. |
+| 422 (Unprocessable Content) | The request was well-formed but was uable to be followed due to semantic errors. |
+| 429 (Too Many Requests) | The user has sent too many requests in a given amount of time (rate limiting) |
+| 500 (Internal Server Error) | The server has encountered a situation it does not know how to handle. |
+
+### API
+
+- Use nouns for resource names (plural nouns to name collection URIs).
+- Avoid requiring resource URIs that are more complex than *collection/item/collection*.
+- Avoid creating APIs that mirror the internal structure of a database (decreases the attack surface and lower the chance of data leakage).
+
+### Data pagination and filtering
+
+Exemples from are taken from [Microsoft Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design#implement-data-pagination-and-filtering).
+
+- Pagination divides large datasets into smaller, manageable chunks. Use query parameters like `limit` to specify the number of items to return and `offset` to specify the starting point. (`GET /orders?limit=25&offset=50`).
+  - `limit`: Specifies the maximum number of items to return.
+  - `offset`: Specifies the starting index for the data.
+- Filtering allows clients to refine the dataset by applying conditions. The API can allow the client to pass the filter in the query string of the URI. (`GET /orders?minCost=100&status=shipped`).
+  - `minCost`: Filters orders that have a minimum cost of 100.
+  - `status`: Filters orders that have a specific status.
