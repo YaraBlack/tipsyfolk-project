@@ -13,8 +13,8 @@ There are three options:
 - archiving
 
 | Attributes | Hard-delete | Soft-delete | Archiving |
-| :---: | :---: | :---: | :---: |
-| Maintainability | Easy. Just delete the row and forget about it. | Complex. Remember to include `deleted_at IS NULL` in every query. Need to assign *partial unique indexes* for e-mail, phone and nickname (unique data). | Complex. Need to include also all references to foreign keys, the data itself, type of operation. |
+| :--------: | :---------: | :---------: | :-------: |
+| Maintainability | Easy. Just delete the row and forget about it. | Complex. Remember to include `deleted_at IS NULL` in every query. Need to assign *partial unique indexes* for e-mail, phone and username (unique data). | Complex. Need to include also all references to foreign keys, the data itself, type of operation. |
 | Data restoration | Impossible to restore deleted data. | Easy to restore. Just change `deleted_at` to `NULL`. | Have to manually restore the data and all the references. |
 | Implementation | Easy. Use `DELETE` on every foreign key. | Easy. Add `deleted_at` to a table and querries. | Hard. Implement new table and deletion views. |
 | GDPR Compliance | Compliant from the start. | Have to run a function to find the right data and delete it. Can use for example `DELETE FROM deleted_record WHERE deleted_at < now() - '1 year'::interval`. | Same as Soft-delete method. |

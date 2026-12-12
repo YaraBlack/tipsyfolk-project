@@ -16,5 +16,5 @@ SELECT
     3.50
 FROM users u
 CROSS JOIN beverages b
-WHERE u.nickname = 'alice_m'
+WHERE u.username = 'alice_m'
   AND b.name = 'Fjordside Pilsner';

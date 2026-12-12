@@ -10,7 +10,7 @@ CREATE TABLE users (
     email text UNIQUE CHECK (email = LOWER(email)),
     phone text UNIQUE DEFAULT NULL CHECK (phone ~ '^\+?[1-9]\d{6,14}$'),
     password_hash text DEFAULT NULL,
-    nickname varchar(32) UNIQUE NOT NULL CHECK (nickname = LOWER(nickname)), -- add regex
+    username varchar(32) UNIQUE NOT NULL CHECK (username = LOWER(username)), -- add regex
     user_state text NOT NULL DEFAULT 'active' CHECK (user_state IN ('active', 'inactive', 'banned', 'deleted')),
     country char(3) DEFAULT NULL REFERENCES countries (country_code) ON DELETE SET NULL,
     created_at timestamptz NOT NULL DEFAULT NOW(),

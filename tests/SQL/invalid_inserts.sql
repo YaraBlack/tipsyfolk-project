@@ -6,7 +6,7 @@ INSERT INTO users (
     email,
     phone,
     password_hash,
-    nickname,
+    username,
     user_state,
     country
 )
@@ -29,7 +29,7 @@ INSERT INTO users (
     email,
     phone,
     password_hash,
-    nickname,
+    username,
     user_state,
     country
 )
@@ -52,7 +52,7 @@ INSERT INTO users (
     email,
     phone,
     password_hash,
-    nickname,
+    username,
     user_state,
     country
 )
