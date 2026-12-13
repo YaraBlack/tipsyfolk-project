@@ -91,17 +91,17 @@ A small cheat sheet for myself:
 5. Server error responses (500-599)
 
 | HTTP status code | Reason |
-| :----------------: | ------ |
+| :--------------: | ------ |
 | 200 (OK) | **GET**: The method has successfully returned the resource.; **HEAD**: Representation headers are included in the response without any message body.; **PUT** or **POST**: The resource describing the result of the action is transmitted in the message body.; **TRACE**: The message body contains the request as received by the server. |
 | 201 (Created) | The request succeeded, and a new resource was created as a result. |
 | 204 (No Content) | There is no content to send for this request, but the headers are useful. The user may update its cached headers for this resource with the new ones. |
 | 400 (Bad Request) | The server cannot or will not process the request due to something that is perceived to be a client error. |
-| 401 (Unathorized) | The client must authenticate itself to get the requested response. |
+| 401 (unauthorized) | The client must authenticate itself to get the requested response. |
 | 403 (Forbidden) | The client does not have access rights to the content. Unlike `401` the client's identity is known to the server. |
 | 404 (Not Found) | The requested resource can't be found. |
 | 405 (Method Not Allowed) | The request method is known by the server but is not supported by the target resource. |
 | 409 (Conflict) | This response is sent when a request conflicts with the current state of the server. |
-| 415 (Unsupported Media Type) | The media format of he requested data is not supported by the server, so the server is rejecting the request. |
+| 415 (Unsupported Media Type) | The media format of the requested data is not supported by the server, so the server is rejecting the request. |
 | 422 (Unprocessable Content) | The request was well-formed but was uable to be followed due to semantic errors. |
 | 429 (Too Many Requests) | The user has sent too many requests in a given amount of time (rate limiting) |
 | 500 (Internal Server Error) | The server has encountered a situation it does not know how to handle. |
@@ -122,3 +122,23 @@ Exemples from are taken from [Microsoft Azure Architecture Center](https://learn
 - Filtering allows clients to refine the dataset by applying conditions. The API can allow the client to pass the filter in the query string of the URI. (`GET /orders?minCost=100&status=shipped`).
   - `minCost`: Filters orders that have a minimum cost of 100.
   - `status`: Filters orders that have a specific status.
+
+## 2026-12-12
+
+API table exercise (to be updated):
+
+| Operation | Method and URI | Status | Error statuses | IS idempotent |
+| --------- | -------------- | ------ | -------------- | ------------- |
+| register | `POST /auth/register` | `201 CREATED` | `400 Bad Request` - if the data sent doesn't include required info. `422 Unprocessable Content` - if the data sent breaks the constraints. `409 Conflict` - if e-mail is already in use. | Yes. It may have two outcomes: create new users, or if the user exists - returns an error. |
+| log in | `POST /auth/login` | `200 OK` | `400 Bad Request` - if the data sent doesn't include required info. | Yes. It doesn't create a new resource. |
+| log out | `POST /auth/logout` | `204 No Content` | `401 unauthorized` - if someone wants to log out without being logged in the first place. | Likely not. Depends on how the tokens are invalidated and whether a timestamp is stored. |
+| refresh | `POST /auth/refresh` | `200 OK` | `400 Bad Request` - if parts of data are missing from the request. `401 Unauthorized` - if someone wants to refresh a token without being logged in | Likely not. It depends on the token refresh implementation. |
+| list beverages with a filter and pagination | `GET /beverages?limit=25&offset=0&is-alco=false` | `200 OK` | `400 Bad Request` - if there is non-existent filter in the request. | Yes. It is a read-only method. |
+| get one beverage | `GET /beverages/1` | `200 OK` | `404 Not Found` - if there is non-existent beverage index in the request. | `Yes. It is a read-only method.` |
+| create or update my review of a beverage | `POST, PUT /users/1/reviews` | `201 Created` or `200 OK` | `400 Bad Request` - if required data is missing. `415 Unsupported Media Type` - if user attaches a file that is unsupported by the server. | PUT - yes. POST - no. |
+| edit my review | `PUT /users/1/reviews/1` | `200 OK` | `400 Bad Request` - if required data is missing. `415 Unsupported Media Type` - if user attaches a file that is unsupported by the server. | Yes. It leaves the same result. |
+| delete my review | `DELETE /users/1/reviews/1` | `204 No Content` | `401 unauthorized` - if someone wants to delete a review without being logged in. `403 Forbidden` - if a user wants to delete a review that isn't theirs. | Yes. If the resource is deleted, subsequent requests does not change the resource's state. |
+
+`429 Too Many Requests` - can be applied to all endpoints.
+
+Worked for 2.5 hours.
