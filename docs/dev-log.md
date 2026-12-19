@@ -149,8 +149,7 @@ Worked for 2.5 hours.
 
 Apparetly, I worked for 30 mins on 2026-12-14 on the API, but soon after got hyperfixated on Satisfactory and forgot to log the work. Managed to escape the factory-prison for a while to get back to the project.
 
-23:45 start working.
-01:50 pause
+Worked for 1.5 hours.
 
 ### Revised API design
 
