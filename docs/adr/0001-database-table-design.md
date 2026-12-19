@@ -21,7 +21,7 @@ Also it is necessary to set constraints for certain columns.
 `serial` was rejected because `bigint identity` works almsot the same and provide more possible IDs stored.
 
 `bigint identity` is used for `user_id`, `producer_id`, `review_id`, `beverage_id` and `deleted_record_id`. A storage space is not a serious matter in the context of this project. The records in these tables won't be generated outside the database.
-A `nickname` property will be served as a public identifier.
+A `username` property will be served as a public identifier.
 
 Even if beverages will be imported from other databases, their initial IDs can be dropped and get new ones assigned.
 

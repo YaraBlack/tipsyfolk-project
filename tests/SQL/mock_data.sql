@@ -19,7 +19,7 @@ INSERT INTO countries (country_code, country_name) VALUES
 
 -- Users: password_hash is NULL in this fixture.
 INSERT INTO users
-    (name, surname, email, phone, password_hash, nickname, user_state, country, created_at, updated_at)
+    (name, surname, email, phone, password_hash, username, user_state, country, created_at, updated_at)
 VALUES
     ('Alice',   'Morgan',  'alice.morgan@example.test',   '+14165550101', NULL, 'alice_m',   'active',   '124', '2026-01-05 09:15:00+00', NULL),
     ('Bjørn',   'Hansen',  'bjorn.hansen@example.test',   '+4791550102',  NULL, 'bjornh',    'active',   '578', '2026-01-07 12:30:00+00', NULL),
@@ -58,7 +58,7 @@ VALUES
     ('Alpine Botanicals', '250', 'Tonic and botanical soft-drink maker.', 1974, '2026-02-11 10:00:00+00', NULL),
     ('Golden Orchard Foods', '036', 'Fruit and yoghurt beverage producer.', 2001, '2026-02-11 10:10:00+00', NULL);
 
--- Reviews. The joins resolve generated IDs by unique user nickname and beverage name.
+-- Reviews. The joins resolve generated IDs by unique user username and beverage name.
 INSERT INTO reviews
     (user_id, beverage_id, heading, content, beverage_rating, created_at, updated_at)
 SELECT u.user_id, b.beverage_id, v.heading, v.content, v.rating, v.created_at::timestamptz, NULL
@@ -75,8 +75,8 @@ FROM (VALUES
     ('hugoc',     'Cloudberry Sparkling', 'Interesting fruit note', 'Tart and aromatic, with lively carbonation.',        4.00, '2026-03-10 12:00:00+00'),
     ('gracet',    'Fjordside Pilsner',    'A solid pilsner',        'Refreshing, though I would prefer a slightly stronger hop character.',3.75,'2026-03-11 12:00:00+00'),
     ('alice_m',   'Mango Lassi',          'Great afternoon drink', 'Balanced sweetness and a pleasantly thick texture.',  4.50, '2026-03-12 12:00:00+00')
-) AS v(nickname, beverage_name, heading, content, rating, created_at)
-JOIN users u ON u.nickname = v.nickname
+) AS v(username, beverage_name, heading, content, rating, created_at)
+JOIN users u ON u.username = v.username
 JOIN beverages b ON b.name = v.beverage_name;
 
 -- Many-to-many links between beverages and their producers.
@@ -105,7 +105,7 @@ JOIN producers p ON p.name = v.producer_name;
 --     ('2026-04-01 10:00:00+00', NULL, 'reviews', '9001', NULL,
 --      '{"review_id":9001,"user_id":2,"beverage_id":3,"heading":"Old review","content":"Archived example review","beverage_rating":3.75}'::jsonb),
 --     ('2026-04-02 11:30:00+00', '2026-04-05 08:00:00+00', 'users', '9002', '9',
---      '{"user_id":9002,"name":"Iris","surname":"Example","email":"iris@example.test","nickname":"iris_example","user_state":"inactive"}'::jsonb),
+--      '{"user_id":9002,"name":"Iris","surname":"Example","email":"iris@example.test","username":"iris_example","user_state":"inactive"}'::jsonb),
 --     ('2026-04-03 14:15:00+00', NULL, 'beverages', '9003', NULL,
 --      '{"beverage_id":9003,"name":"Archived Lemon Soda","is_alcohol":false,"alcohol_content_percentage":0.0,"avg_rating":null}'::jsonb),
 --     ('2026-04-04 09:45:00+00', NULL, 'producers', '9004', NULL,
