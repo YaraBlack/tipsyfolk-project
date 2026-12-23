@@ -98,7 +98,7 @@ A small cheat sheet for myself:
 | 201 (Created) | The request succeeded, and a new resource was created as a result. |
 | 204 (No Content) | There is no content to send for this request, but the headers are useful. The user may update its cached headers for this resource with the new ones. |
 | 400 (Bad Request) | The server cannot or will not process the request due to something that is perceived to be a client error. |
-| 401 (unauthorized) | The client must authenticate itself to get the requested response. |
+| 401 (Unauthorized) | The client must authenticate itself to get the requested response. |
 | 403 (Forbidden) | The client does not have access rights to the content. Unlike `401` the client's identity is known to the server. |
 | 404 (Not Found) | The requested resource can't be found. |
 | 405 (Method Not Allowed) | The request method is known by the server but is not supported by the target resource. |
@@ -158,7 +158,7 @@ Worked for 1.5 hours.
 | Register | `POST /auth/register` | `201 CREATED` | `400 Bad Request` - missing/malformed data; `409 Conflict` - e-mail already registered or a duplicate username;  `422 Unprocessable Content` - constraint violation. | Yes. It may have two outcomes: create new users, or if the user exists - returns an error. |
 | Log in | `POST /auth/login` | `200 OK` | `400 Bad Request` - missing/malformed data; `401 Unauthorized` - incorrect credentials, banned or deleted account. | No. The server issues a new refresh token every time a user logs in. |
 | Log out | `POST /auth/logout` | `204 No Content` | `401 Unauthorized` - if someone wants to log out without being logged in the first place. | Yes. A refresh token is invalidated only once, after that each request won't change the server state. |
-| Refresh | `POST /auth/refresh` | `200 OK` | `400 Bad Request` - missing/malformed data; `401 Unauthorized` - invalid, expired or revoked refresh token. | No. An refresh token gets refreshed with each call. |
+| Refresh | `POST /auth/refresh` | `200 OK` | `400 Bad Request` - missing/malformed data; `401 Unauthorized` - invalid, expired or revoked refresh token. | Yes. The same token gets revoked only once, repeated requests will be rejected with `401 Unauthorized` |
 | List beverages with a filter and pagination | `GET /beverages?limit=25&offset=0&isAlcohol=false` | `200 OK` | `400 Bad Request` - invalid filters or pagination parameters. | Yes. It is a read-only method. |
 | Get beverage | `GET /beverages/1` | `200 OK` | `404 Not Found` - beverage doesn't exist. | Yes. It is a read-only method. |
 | List my reviews | `GET /users/me/reviews` | `200 OK` | `401 Unauthorized` - not authenticated. | Yes. It is a read-only method. |
@@ -169,8 +169,16 @@ Worked for 1.5 hours.
 
 `429 Too Many Requests` - can be applied to all endpoints.
 
-An authenticated user's identity is derived from an refresh token and used for the endpoints with `/me` part. It is also possible to return `404 Not Found` instead of `403 Forbidden` to conceal a resource existence.
+An authenticated user's identity is derived from a refresh token and used for the endpoints with `/me` part. It is also possible to return `404 Not Found` instead of `403 Forbidden` to conceal a resource existence.
 
 `401 Unauthorized` is used for incorrect credentials, banned accounts and deleted accounts to avoid exposing account existence or status through the login endpoint.
 
 Naming style is `camelCase` for the URIs and filter attributes.
+
+## 2026-12-23
+
+Getting back to work after a pause. Had to find a person that would be interested enough in the project to check up on the progress so it would make me harder to quit.
+
+Added `gitleaks` with `pre-commit` to the repo. Wrote a simple backend on Flask with a single `/health` enpoint. Created Docker Compose file with `backend` and `postgres` services and tested it in a browser.
+
+Worked for 2.25 hours.
