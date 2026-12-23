@@ -1,6 +1,28 @@
 name: tf
 
 services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      POSTGRES_USER_FILE: /run/secrets/postgres-user
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+      POSTGRES_DB_FILE: /run/secrets/postgres-db
+    secrets:
+      - postgres-user
+      - postgres-password
+      - postgres-db
+    depends_on:
+      postgres:
+          condition: service_healthy
+
   postgres:
     image: postgres:19-trixie
     restart: unless-stopped
@@ -16,6 +38,15 @@ services:
       - postgres-db
     volumes:
      - tf-postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+        "CMD-SHELL",
+        "pg_isready -U \"$$(cat /run/secrets/postgres-user)\" -d \"$$(cat /run/secrets/postgres-db)\""
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     
 secrets:
   postgres-user:
