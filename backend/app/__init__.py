@@ -19,9 +19,7 @@ def create_app(test_config=None):
         response = error.get_response()
 
         response.set_data(
-            current_app.json.dumps(
-                {"message": "This resource does not exist."}
-            )
+            current_app.json.dumps({"error": "Resource does not exist."})
         )
 
         response.content_type = "application/json"
@@ -32,9 +30,7 @@ def create_app(test_config=None):
         response = error.get_response()
 
         response.set_data(
-            current_app.json.dumps(
-                {"message": "This endpoint only supports GET requests."}
-            )
+            current_app.json.dumps({"error": "Method not allowed."})
         )
 
         response.content_type = "application/json"
