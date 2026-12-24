@@ -1,11 +1,8 @@
-from flask import Blueprint, request
+from flask import Blueprint, jsonify
 
 bp = Blueprint("health", __name__, url_prefix="/health")
 
 
-@bp.route("/", methods=["GET"])
+@bp.route("", methods=["GET"])
 def health():
-    if request.method != "GET":
-        return {"message": "This endpoint only supports GET requests."}, 405
-    else:
-        return {"message": "ok"}, 200
+    return jsonify({"message": "ok"}), 200
