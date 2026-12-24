@@ -182,3 +182,14 @@ Getting back to work after a pause. Had to find a person that would be intereste
 Added `gitleaks` with `pre-commit` to the repo. Wrote a simple backend on Flask with a single `/health` enpoint. Created Docker Compose file with `backend` and `postgres` services and tested it in a browser.
 
 Worked for 2.25 hours.
+
+## 2026-12-24
+
+Installed and configured `pytest` with `pytest-cov`. Began to better uderstand pytest fixtures and tests. Wrote tests for the backend. Found out about custom error handlers and implemented them for response codes 404 and 405.
+
+Fixed:
+
+- environment variable in backend's Dockerfile.
+- responses for status codes `404 Not Found` and `405 Method Not Allowed`.
+
+Worked for 2 hours.
