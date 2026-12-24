@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--cov"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
