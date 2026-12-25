@@ -193,3 +193,18 @@ Fixed:
 - responses for status codes `404 Not Found` and `405 Method Not Allowed`.
 
 Worked for 2 hours.
+
+## 2026-12-25
+
+- Extended methods test to include `"Content-Type"` and `"Allow"` headers for the corresponding endpoints.
+- Created separated .env files for dev, tests and Docker.
+- Changed the way configuration gets loaded into the app factory.
+- Added new compose file for running tests in a Docker container. (This and the previous item took far more time than I expected.)
+- Added the first workflow to GitHub.
+- Started SQLAlchemy and Flask-SQLAlchemy tutorials.
+
+Fixed:
+
+- function's name for 404 error handler.
+
+Worked for 8 hours. Pretty productive day despite brain fog and mental blocks.
