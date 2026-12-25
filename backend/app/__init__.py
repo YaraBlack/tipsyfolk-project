@@ -15,7 +15,7 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
 
     @app.errorhandler(404)
-    def method_not_allowed(error):
+    def resourse_does_not_exist(error):
         response = error.get_response()
 
         response.set_data(
