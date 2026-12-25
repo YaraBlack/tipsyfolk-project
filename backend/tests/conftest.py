@@ -1,10 +1,18 @@
+import os
 import pytest
+from dotenv import load_dotenv
+
+load_dotenv(".env.test")
+
 from app import create_app
+from app.config import Config
+
+assert Config.DB_NAME.endswith("_test"), "Not a test database!"
 
 
 @pytest.fixture
 def app():
-    app = create_app({"TESTING": True, "SECRET_KEY": "test"})
+    app = create_app({"TESTING": True})
     yield app
 
 

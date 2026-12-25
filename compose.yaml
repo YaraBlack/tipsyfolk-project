@@ -9,7 +9,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
-      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      FLASK_SECRET_KEY_FILE: /run/secrets/flask-secret-key
       DB_HOST: postgres
       DB_PORT: 5432
       POSTGRES_USER_FILE: /run/secrets/postgres-user
@@ -19,6 +19,7 @@ services:
       - postgres-user
       - postgres-password
       - postgres-db
+      - flask-secret-key
     depends_on:
       postgres:
           condition: service_healthy
@@ -55,6 +56,8 @@ secrets:
     environment: POSTGRES_PASSWORD
   postgres-db:
     environment: POSTGRES_DB
+  flask-secret-key:
+    environment: FLASK_SECRET_KEY
 
 volumes:
   tf-postgres_data:

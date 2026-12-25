@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--cov"]
+pythonpath = ["."]
 
 [tool.coverage.report]
 show_missing = true
