@@ -5,8 +5,8 @@ CREATE TABLE countries (
 
 CREATE TABLE users (
     user_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name text NOT NULL,
-    surname text NOT NULL,
+    name text DEFAULT NULL,
+    surname text DEFAULT NULL,
     email text UNIQUE CHECK (email = LOWER(email)),
     phone text UNIQUE DEFAULT NULL CHECK (phone ~ '^\+?[1-9]\d{6,14}$'),
     password_hash text DEFAULT NULL,
@@ -20,7 +20,6 @@ CREATE TABLE users (
 CREATE TABLE beverages (
     beverage_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text NOT NULL,
-    is_alcohol boolean NOT NULL,
     alcohol_content_percentage numeric (4,1) NOT NULL CHECK (alcohol_content_percentage >= 0 AND alcohol_content_percentage <= 100),
     CHECK (
         (NOT is_alcohol AND alcohol_content_percentage < 1)
@@ -50,11 +49,12 @@ CREATE TABLE reviews (
 CREATE TABLE producers (
     producer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text UNIQUE NOT NULL,
-    country_of_origin char(3) REFERENCES countries (country_code),
+    country_of_origin char(3) REFERENCES countries (country_code) ON DELETE SET NULL,
     description text DEFAULT NULL,
     establishment_year smallint DEFAULT NULL,
     created_at timestamptz NOT NULL DEFAULT NOW(),
-    updated_at timestamptz DEFAULT NULL
+    updated_at timestamptz DEFAULT NULL,
+    UNIQUE(name, country_of_origin)
 );
 
 CREATE TABLE beverages_producers (
