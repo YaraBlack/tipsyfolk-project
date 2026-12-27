@@ -5,7 +5,6 @@ from app import db
 bp = Blueprint("health", __name__, url_prefix="/health")
 
 
-# refactor it into 2 endpoints
 @bp.route("/live", methods=["GET"])
 def health_backend():
     return (
@@ -33,7 +32,7 @@ def health_db():
     return (
         jsonify(
             {
-                "message": database_status,
+                "status": database_status,
             },
         ),
         db_status_code,
