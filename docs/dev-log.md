@@ -208,3 +208,9 @@ Fixed:
 - function's name for 404 error handler.
 
 Worked for 8 hours. Pretty productive day despite brain fog and mental blocks.
+
+## 2026-12-27
+
+Added models for countries, users, producers, beverages, reviews, deleted_records and associations (to handle m2m relationships). Updated `/health` endpoint to `/health/live` and `/health/db` to check backend and db availability. Edited tests to check for new endpoints. Will add more tests for models later. Until I begin using Alembic, dropping all tables and re-creating them is a suitable option in dev and tests environments.
+
+Worked for 4 hours.
