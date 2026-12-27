@@ -193,3 +193,24 @@ Fixed:
 - responses for status codes `404 Not Found` and `405 Method Not Allowed`.
 
 Worked for 2 hours.
+
+## 2026-12-25
+
+- Extended methods test to include `"Content-Type"` and `"Allow"` headers for the corresponding endpoints.
+- Created separated .env files for dev, tests and Docker.
+- Changed the way configuration gets loaded into the app factory.
+- Added new compose file for running tests in a Docker container. (This and the previous item took far more time than I expected.)
+- Added the first workflow to GitHub.
+- Started SQLAlchemy and Flask-SQLAlchemy tutorials.
+
+Fixed:
+
+- function's name for 404 error handler.
+
+Worked for 8 hours. Pretty productive day despite brain fog and mental blocks.
+
+## 2026-12-27
+
+Added models for countries, users, producers, beverages, reviews, deleted_records and associations (to handle m2m relationships). Updated `/health` endpoint to `/health/live` and `/health/db` to check backend and db availability. Edited tests to check for new endpoints. Will add more tests for models later. Until I begin using Alembic, dropping all tables and re-creating them is a suitable option in dev and tests environments.
+
+Worked for 4 hours.
