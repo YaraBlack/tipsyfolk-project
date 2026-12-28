@@ -1,5 +1,6 @@
 from ..extensions import db
 from datetime import datetime
+import re
 from sqlalchemy import (
     BigInteger,
     Identity,
@@ -11,7 +12,7 @@ from sqlalchemy import (
     ForeignKey,
     func,
 )
-from sqlalchemy.orm import mapped_column, Mapped
+from sqlalchemy.orm import mapped_column, Mapped, validates
 
 
 class User(db.Model):
@@ -49,3 +50,22 @@ class User(db.Model):
             name="check_user_state",
         ),
     )
+
+    @validates("email")
+    def validate_email(self, key, value: str):
+        if "@" not in value:
+            raise ValueError("Wrong e-mail format.")
+        return value.lower()
+
+    @validates("username")
+    def validate_username(self, key, value: str):
+        return value.lower()
+
+    @validates("phone")
+    def validate_phone(self, key, value: str):
+        if (
+            value is not None
+            and re.fullmatch("^\\+?[1-9]\\d{6,14}$", value) is None
+        ):
+            raise ValueError("Wrong phone format.")
+        return value
