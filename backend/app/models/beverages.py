@@ -1,5 +1,5 @@
 from ..extensions import db
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from datetime import datetime
 from sqlalchemy import (
     BigInteger,
@@ -9,9 +9,8 @@ from sqlalchemy import (
     TIMESTAMP,
     func,
     CheckConstraint,
-    BOOLEAN,
 )
-from sqlalchemy.orm import mapped_column, Mapped
+from sqlalchemy.orm import mapped_column, Mapped, validates
 
 
 class Beverage(db.Model):
@@ -42,3 +41,23 @@ class Beverage(db.Model):
             "avg_rating >= 0.0 AND avg_rating <= 5.0", name="check_rating"
         ),
     )
+
+    @validates("alcohol_content_percentage")
+    def validate_alcohol_content_percentage(self, key, value):
+        try:
+            value = Decimal(str(value))
+        except InvalidOperation:
+            raise ValueError("Invalid decimal value.")
+
+        if not value.is_finite():
+            raise ValueError("Value must be finite.")
+
+        if value < 0 or value > Decimal("100.0"):
+            raise ValueError("Value must be between 0 and 100.0.")
+
+        rounded = value.quantize(Decimal("0.1"))
+
+        if rounded != value:
+            raise ValueError("Value must fit NUMERIC(4,1).")
+
+        return value

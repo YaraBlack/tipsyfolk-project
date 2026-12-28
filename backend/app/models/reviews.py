@@ -1,5 +1,5 @@
 from ..extensions import db
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from datetime import datetime
 from sqlalchemy import (
     BigInteger,
@@ -12,7 +12,7 @@ from sqlalchemy import (
     CheckConstraint,
     UniqueConstraint,
 )
-from sqlalchemy.orm import mapped_column, Mapped
+from sqlalchemy.orm import mapped_column, Mapped, validates
 
 
 class Review(db.Model):
@@ -46,3 +46,21 @@ class Review(db.Model):
             "user_id", "beverage_id", name="unique_user_beverage"
         ),
     )
+
+    @validates("beverage_rating")
+    def validate_beverage_rating(self, key, value):
+        try:
+            value = Decimal(str(value))
+        except InvalidOperation:
+            raise ValueError("Invalid decimal value.")
+
+        if not value.is_finite():
+            raise ValueError("Value must be finite.")
+
+        if value < 0 or value > Decimal("5.00"):
+            raise ValueError("Value must be between 0 and 5.")
+
+        if value % Decimal("0.25") != 0:
+            raise ValueError("Value must use steps of 0.25.")
+
+        return value
