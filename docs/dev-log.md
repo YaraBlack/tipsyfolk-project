@@ -214,3 +214,9 @@ Worked for 8 hours. Pretty productive day despite brain fog and mental blocks.
 Added models for countries, users, producers, beverages, reviews, deleted_records and associations (to handle m2m relationships). Updated `/health` endpoint to `/health/live` and `/health/db` to check backend and db availability. Edited tests to check for new endpoints. Will add more tests for models later. Until I begin using Alembic, dropping all tables and re-creating them is a suitable option in dev and tests environments.
 
 Worked for 4 hours.
+
+## 2026-12-28
+
+Added validators for models `beverages`, `reviews` and `users`. Next step is learning Alembic and adding functions and triggers. It's becoming increasingly difficult to focus on a task without feeling stupid. Learning for personal purposes is a truly challenging endeavor. Hope I will see this project to it's finish someday.
+
+Worked for 1.5 hours.
