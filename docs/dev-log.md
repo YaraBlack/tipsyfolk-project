@@ -220,3 +220,9 @@ Worked for 4 hours.
 Added validators for models `beverages`, `reviews` and `users`. Next step is learning Alembic and adding functions and triggers. It's becoming increasingly difficult to focus on a task without feeling stupid. Learning for personal purposes is a truly challenging endeavor. Hope I will see this project to it's finish someday.
 
 Worked for 1.5 hours.
+
+## 2026-12-29
+
+Added Dependabot.
+
+30 mins.
