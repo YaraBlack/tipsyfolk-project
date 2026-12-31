@@ -226,3 +226,9 @@ Worked for 1.5 hours.
 Added Dependabot.
 
 30 mins.
+
+## 2026-12-31
+
+Added `Flask-Migrate` to the project. Ran `init` migration and created `review_archiving` revision. Updated workflow to include `dev` branch.
+
+Worked for 1 hour.
