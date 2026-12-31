@@ -25,4 +25,4 @@ class Config:
         port=DB_PORT,
         database=DB_NAME,
     )
-    SQLALCHEMY_ECHO = 1
+    SQLALCHEMY_ECHO = 0
