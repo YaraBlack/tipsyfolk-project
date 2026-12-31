@@ -1,6 +1,6 @@
-import os
 import pytest
 from dotenv import load_dotenv
+from flask_migrate import upgrade
 
 load_dotenv(".env.test")
 
@@ -16,9 +16,7 @@ def app():
     app = create_app({"TESTING": True})
 
     with app.app_context():
-        db.drop_all()
-        db.create_all()
-
+        upgrade()
     yield app
 
     with app.app_context():

@@ -1,6 +1,6 @@
 import os
 from flask import Flask, current_app
-from .extensions import db
+from .extensions import db, migrate
 from . import models
 from dotenv import load_dotenv
 
@@ -20,10 +20,7 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
-
-    with app.app_context():
-        db.drop_all()  # it's ok to keep in dev until I add Alembic migrations
-        db.create_all()
+    migrate.init_app(app, db)
 
     @app.errorhandler(404)
     def resourse_does_not_exist(error):
